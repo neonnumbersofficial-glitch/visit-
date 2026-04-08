@@ -3,7 +3,7 @@
 #This was made by AGAJAYOFFICIAL 
 #This was made by AGAJAYOFFICIAL 
 #This was made by AGAJAYOFFICIAL 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 import aiohttp
 import asyncio
 import json
@@ -107,6 +107,11 @@ async def send_until_10000_success(tokens, uid, server_name, target_success=1000
             print(f"Batch sent: {batch_size}, Success in batch: {batch_success}, Total success so far: {total_success}")
 
     return total_success, total_sent, player_info
+
+@app.route('/', methods=['GET'])
+def index():
+    """Root route that displays API documentation with Vercel Analytics"""
+    return render_template('index.html')
 
 @app.route('/<string:server>/<int:uid>', methods=['GET'])
 def send_visits(server, uid):
